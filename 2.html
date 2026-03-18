@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ============================================================
+       DEMO CONTENT: Replace "Bright Smile Dental" with clinic name
+       ============================================================ -->
+  <title>Bright Smile Dental | Your Trusted Family Dentist</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — edit these to retheme the site
+       ============================================================ */
+    :root {
+      --navy:    #0d2b45;
+      --navy-mid:#1a3f5c;
+      --teal:    #1e8c8c;
+      --teal-lt: #27b5b5;
+      --cream:   #f8f5f0;
+      --white:   #ffffff;
+      --text:    #2c2c2c;
+      --muted:   #6b7280;
+      --border:  #e5e7eb;
+      --gold:    #c9a84c;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --shadow-sm: 0 2px 8px rgba(13,43,69,.08);
+      --shadow-md: 0 8px 32px rgba(13,43,69,.12);
+      --shadow-lg: 0 20px 60px rgba(13,43,69,.18);
+
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    section { padding: 100px 0; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      transition: all .28s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(30,140,140,.35);
+    }
+    .btn-primary:hover {
+      background: var(--teal-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(30,140,140,.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+    }
+    .btn-white:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+      padding: 24px 0;
+    }
+
+    #navbar.scrolled {
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* DEMO: Replace "Bright Smile" with clinic name */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg { width: 20px; height: 20px; fill: white; }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--navy);
+      letter-spacing: .02em;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 100%;
+      height: 2px;
+      background: var(--teal);
+      transition: right .25s ease;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a:hover::after { right: 0; }
+
+    .nav-cta { margin-left: 8px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all .3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 12px 0 20px;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      padding: 13px 24px;
+      font-weight: 500;
+      color: var(--navy);
+      font-size: .95rem;
+      transition: background .2s;
+    }
+
+    .mobile-nav a:hover { background: var(--cream); color: var(--teal); }
+
+    .mobile-nav .btn { margin: 12px 24px 0; width: calc(100% - 48px); justify-content: center; }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1e5f7a 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 140px 0 80px;
+    }
+
+    /* Decorative circles */
+    #home::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(30,140,140,.18) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #home::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.9);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-badge span { width: 6px; height: 6px; background: var(--teal-lt); border-radius: 50%; }
+
+    /* DEMO: Replace headline text */
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--teal-lt);
+    }
+
+    /* DEMO: Replace tagline */
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .05em;
+    }
+
+    /* Hero image card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      aspect-ratio: 4/5;
+      background: var(--navy-mid);
+    }
+
+    /* DEMO: Replace with real clinic/dentist photo */
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1a4a6e 0%, #0d3254 40%, #1e6a6a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hero-img-placeholder svg {
+      width: 80px;
+      height: 80px;
+      opacity: .35;
+    }
+
+    .hero-img-placeholder p {
+      color: rgba(255,255,255,.4);
+      font-size: .85rem;
+      letter-spacing: .05em;
+    }
+
+    /* Floating badge on image */
+    .hero-float-badge {
+      position: absolute;
+      bottom: 28px;
+      left: -28px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 200px;
+    }
+
+    .float-icon {
+      width: 44px; height: 44px;
+      background: rgba(30,140,140,.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .float-icon svg { width: 22px; height: 22px; fill: var(--teal); }
+
+    .float-text-main { font-weight: 700; font-size: .95rem; color: var(--navy); }
+    .float-text-sub  { font-size: .75rem; color: var(--muted); }
+
+    /* Second floating badge */
+    .hero-float-badge-2 {
+      position: absolute;
+      top: 32px;
+      right: -20px;
+      background: var(--teal);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      color: white;
+      text-align: center;
+    }
+
+    .float2-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .float2-label { font-size: .72rem; letter-spacing: .05em; opacity: .85; }
+
+    /* ============================================================
+       ABOUT SECTION
+       ============================================================ */
+    #about {
+      background: var(--cream);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: linear-gradient(160deg, #c8dce8 0%, #a9c5d5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* DEMO: Replace with real dentist photo */
+    .about-img-main svg {
+      width: 80px; height: 80px; opacity: .25;
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 200px;
+      aspect-ratio: 1;
+      background: var(--teal);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .accent-icon { font-size: 2rem; margin-bottom: 8px; }
+    .accent-text { font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
+
+    .about-content { padding-left: 12px; }
+
+    /* DEMO: Replace doctor name, bio, and mission */
+    .doctor-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .doctor-title {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .about-bio {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .mission-box {
+      background: var(--white);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    .mission-box p {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    .about-creds {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cred {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .cred-dot {
+      width: 8px; height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SERVICES SECTION
+       ============================================================ */
+    #services {
+      background: var(--white);
+    }
+
+    .services-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    /* DEMO: Each card = one service. Edit title, desc, and icon */
+    .service-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s ease, box-shadow .3s ease;
+      border: 1px solid transparent;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      opacity: 0;
+      transition: opacity .3s ease;
+      border-radius: var(--radius-lg);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-card > * { position: relative; z-index: 1; }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      background: rgba(30,140,140,.12);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+      transition: background .3s ease;
+    }
+
+    .service-icon svg { width: 28px; height: 28px; fill: var(--teal); transition: fill .3s; }
+
+    .service-card:hover .service-icon { background: rgba(255,255,255,.15); }
+    .service-card:hover .service-icon svg { fill: white; }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+      transition: color .3s;
+    }
+
+    .service-card:hover .service-title { color: white; }
+
+    .service-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      transition: color .3s;
+    }
+
+    .service-card:hover .service-desc { color: rgba(255,255,255,.7); }
+
+    .service-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--teal);
+      transition: color .3s, gap .2s;
+    }
+
+    .service-card:hover .service-arrow { color: rgba(255,255,255,.85); gap: 10px; }
+
+    /* ============================================================
+       TESTIMONIALS SECTION
+       ============================================================ */
+    #testimonials {
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #testimonials::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,140,140,.14) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+    }
+
+    .testi-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 60px;
+    }
+
+    .testi-header .section-title { color: var(--white); }
+
+    .testi-header .section-sub {
+      color: rgba(255,255,255,.55);
+      margin: 0 auto;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    /* DEMO: Replace with real patient testimonials */
+    .testi-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      backdrop-filter: blur(10px);
+      transition: transform .3s ease, background .3s ease;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,.09);
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .star { color: var(--gold); font-size: 1rem; }
+
+    .testi-quote {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-style: italic;
+      color: rgba(255,255,255,.85);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-lt) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-weight: 600;
+      color: white;
+      font-size: .93rem;
+    }
+
+    .testi-role { font-size: .78rem; color: rgba(255,255,255,.45); }
+
+    /* ============================================================
+       CONTACT SECTION
+       ============================================================ */
+    #contact {
+      background: var(--cream);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-info { padding-top: 8px; }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    /* DEMO: Replace address, phone, and email */
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .contact-card:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cc-icon {
+      width: 44px; height: 44px;
+      background: rgba(30,140,140,.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cc-icon svg { width: 20px; height: 20px; fill: var(--teal); }
+
+    .cc-label { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .cc-value { font-weight: 600; color: var(--navy); font-size: .93rem; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: .93rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(30,140,140,.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit { width: 100%; justify-content: center; padding: 16px; font-size: 1rem; border-radius: 10px; }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: rgba(30,140,140,.08);
+      border: 1.5px solid var(--teal);
+      border-radius: var(--radius);
+      color: var(--teal);
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.65);
+      padding: 70px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo-text { color: white; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,.4); }
+
+    .footer-tagline {
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.75;
+      margin: 16px 0 24px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* DEMO: Replace href="#" with real social media URLs */
+    .social-link {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, transform .2s;
+      color: rgba(255,255,255,.7);
+    }
+
+    .social-link:hover {
+      background: var(--teal);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .footer-col-title {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .footer-links a:hover { color: var(--teal-lt); padding-left: 4px; }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .88rem;
+      margin-bottom: 12px;
+      color: rgba(255,255,255,.5);
+    }
+
+    .footer-contact-item svg { width: 14px; height: 14px; fill: var(--teal); flex-shrink: 0; margin-top: 3px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy { font-size: .82rem; }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal a {
+      font-size: .82rem;
+      color: rgba(255,255,255,.4);
+      transition: color .2s;
+    }
+
+    .footer-legal a:hover { color: var(--teal-lt); }
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATIONS
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-inner    { grid-template-columns: 1fr; }
+      .hero-visual   { display: none; }
+      .hero-title    { font-size: 3rem; }
+      .about-inner   { grid-template-columns: 1fr; gap: 40px; }
+      .about-img-wrap{ max-width: 400px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid    { grid-template-columns: 1fr 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid   { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      section        { padding: 72px 0; }
+      .nav-links     { display: none; }
+      .nav-cta       { display: none; }
+      .hamburger     { display: flex; }
+      .hero-title    { font-size: 2.4rem; }
+      .hero-stats    { gap: 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testi-grid    { grid-template-columns: 1fr; }
+      .form-row      { grid-template-columns: 1fr; }
+      .footer-grid   { grid-template-columns: 1fr; gap: 32px; }
+      .contact-form-wrap { padding: 28px 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions  { flex-direction: column; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .about-img-accent { width: 140px; bottom: -16px; right: -12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+
+        <!-- DEMO: Replace clinic name and tagline -->
+        <a href="#home" class="nav-logo">
+          <div class="logo-icon">
+            <!-- Tooth SVG icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C9.5 2 7.3 3.2 6 5.1 4.7 3.2 2.5 2 0 2v2c1.9 0 3.6 1 4.6 2.5-.4 1-.6 2-.6 3.1C4 13 7.6 22 12 22s8-9 8-14.4c0-1.1-.2-2.1-.6-3.1C20.4 3 22.1 2 24 2v-2c-2.5 0-4.7 1.2-6 3.1C16.7 3.2 14.5 2 12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-text">Bright Smile Dental</div>
+            <div class="logo-sub">Family &amp; Cosmetic Dentistry</div>
+          </div>
+        </a>
+
+        <!-- Desktop nav links -->
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary nav-cta">Book Appointment</a>
+
+        <!-- Hamburger (mobile) -->
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Mobile nav menu -->
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#home"         onclick="closeMobileNav()">Home</a>
+        <a href="#about"        onclick="closeMobileNav()">About</a>
+        <a href="#services"     onclick="closeMobileNav()">Services</a>
+        <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+        <a href="#contact"      onclick="closeMobileNav()">Contact</a>
+        <a href="#contact" class="btn btn-primary" onclick="closeMobileNav()">Book Appointment</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       Replace: clinic name, tagline, stats, and hero image
+       ============================================================ -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Text content -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span></span>
+            <!-- DEMO: Replace badge text -->
+            Now Accepting New Patients
+          </div>
+
+          <!-- DEMO: Replace headline -->
+          <h1 class="hero-title">
+            Your <em>Healthiest</em><br/>Smile Starts Here
+          </h1>
+
+          <!-- DEMO: Replace tagline / subheading -->
+          <p class="hero-sub">
+            Compassionate, modern dental care for the whole family. From routine checkups to complete smile makeovers — we make every visit comfortable and stress-free.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <!-- Calendar icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:18px;height:18px">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Book an Appointment
+            </a>
+            <a href="#services" class="btn btn-outline" style="color:rgba(255,255,255,.85); border-color:rgba(255,255,255,.3)">
+              Explore Services
+            </a>
+          </div>
+
+          <!-- DEMO: Replace stats -->
+          <div class="hero-stats">
+            <div>
+              <span class="stat-num">2,400+</span>
+              <span class="stat-label">Happy Patients</span>
+            </div>
+            <div>
+              <span class="stat-num">15 Yrs</span>
+              <span class="stat-label">Experience</span>
+            </div>
+            <div>
+              <span class="stat-num">4.9★</span>
+              <span class="stat-label">Google Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Image placeholder -->
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <!-- DEMO: Replace with <img src="your-dentist-photo.jpg" alt="Dr. Sarah Johnson"> -->
+            <div class="hero-img-placeholder">
+              <!-- <svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg> -->
+              <!-- <p>Replace with dentist photo</p> -->
+                <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dentist Team">
+            </div>
+            </div>
+          </div>
+
+          <!-- Floating badges on image -->
+          <div class="hero-float-badge">
+            <div class="float-icon">
+              <!-- Shield icon -->
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5L12 1z"/></svg>
+            </div>
+            <div>
+              <div class="float-text-main">Safe &amp; Painless</div>
+              <div class="float-text-sub">Modern techniques</div>
+            </div>
+          </div>
+
+          <div class="hero-float-badge-2">
+            <div class="float2-num">★ 4.9</div>
+            <!-- DEMO: Replace review count -->
+            <div class="float2-label">280+ Reviews</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+       Replace: doctor name, photo, bio, mission, credentials
+       ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <!-- Left: Doctor image -->
+        <div class="about-img-wrap reveal">
+          <div class="about-img-main">
+             <!-- <img src="dr-johnson.jpg" alt="Dr. Sarah Johnson"> -->
+              
+                <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dentist Team">
+            </div>
+            <!-- <svg viewBox="0 0 24 24" fill="#7aabb8"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg> -->
+          <!-- </div> -->
+          <!-- Accent box -->
+          <div class="about-img-accent">
+            <div class="accent-icon">🦷</div>
+            <!-- DEMO: Replace with years of experience -->
+            <div class="accent-text">15+ Years of Excellence</div>
+          </div>
+        </div>
+
+        <!-- Right: Text content -->
+        <div class="about-content">
+          <span class="section-label reveal">About Us</span>
+
+          <!-- DEMO: Replace clinic name in heading -->
+          <h2 class="section-title reveal reveal-delay-1">
+            Where Expert Care<br/>Meets Gentle Touch
+          </h2>
+
+          <!-- DEMO: Replace doctor name and title -->
+          <div class="reveal reveal-delay-2">
+            <div class="doctor-name">Dr. Sarah Johnson, DDS</div>
+            <div class="doctor-title">Lead Dentist &amp; Founder</div>
+          </div>
+
+          <!-- DEMO: Replace bio paragraph -->
+          <p class="about-bio reveal reveal-delay-2">
+            Dr. Johnson graduated with honors from the University of Michigan School of Dentistry and has been serving the local community for over 15 years. She specializes in cosmetic and restorative dentistry, and is passionate about helping patients achieve the smile they've always dreamed of — in a relaxed, welcoming environment.
+          </p>
+
+          <!-- DEMO: Replace mission statement -->
+          <div class="mission-box reveal reveal-delay-3">
+            <p>"Our mission is to provide exceptional dental care that is accessible, comfortable, and tailored to every patient's unique needs — because a healthy smile changes everything."</p>
+          </div>
+
+          <!-- DEMO: Replace credentials -->
+          <div class="about-creds reveal reveal-delay-4">
+            <div class="cred"><span class="cred-dot"></span> ADA Member</div>
+            <div class="cred"><span class="cred-dot"></span> Board Certified</div>
+            <div class="cred"><span class="cred-dot"></span> Invisalign Provider</div>
+            <div class="cred"><span class="cred-dot"></span> Sedation Certified</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES SECTION
+       Replace: service titles, descriptions, and icons
+       ============================================================ -->
+  <section id="services">
+    <div class="container">
+
+      <div class="services-header">
+        <span class="section-label reveal">What We Offer</span>
+        <h2 class="section-title reveal reveal-delay-1">Comprehensive Dental Services</h2>
+        <p class="section-sub reveal reveal-delay-2">From routine cleanings to complete smile transformations, we provide the full spectrum of dental care under one roof.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- DEMO: Service Card 1 -->
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <!-- Teeth whitening icon -->
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 5.5 4.1 4.3 7.1 3.5 7 2.7 7 2 7.3 1 8 .3 9.1 .3 10.3c0 2.1 1.7 3.7 3.7 3.7.3 0 .5 0 .8-.1C5.7 17 8.6 20 12 20s6.3-3 7.2-6.1c.3.1.5.1.8.1 2.1 0 3.7-1.7 3.7-3.7 0-1.2-.7-2.3-1.7-3-.7-.3-1.5-.3-2.3-.2C18.5 4.1 15.5 2 12 2z"/></svg>
+          </div>
+          <!-- DEMO: Replace service name -->
+          <h3 class="service-title">Teeth Whitening</h3>
+          <!-- DEMO: Replace service description -->
+          <p class="service-desc">Professional in-office whitening that removes years of stains in just one visit — up to 8 shades brighter.</p>
+          <span class="service-arrow">Learn more →</span>
+        </div>
+
+        <!-- DEMO: Service Card 2 -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <!-- Braces/orthodontics icon -->
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zm9-5a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5z"/></svg>
+          </div>
+          <h3 class="service-title">Braces &amp; Invisalign</h3>
+          <p class="service-desc">Straighten your smile discreetly with clear aligners or traditional braces, customized to your lifestyle.</p>
+          <span class="service-arrow">Learn more →</span>
+        </div>
+
+        <!-- DEMO: Service Card 3 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="service-title">General Checkups</h3>
+          <p class="service-desc">Routine exams and professional cleanings to keep your teeth and gums healthy year-round.</p>
+          <span class="service-arrow">Learn more →</span>
+        </div>
+
+        <!-- DEMO: Service Card 4 -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3 class="service-title">Dental Veneers</h3>
+          <p class="service-desc">Ultra-thin porcelain shells that instantly correct chips, cracks, gaps, and discoloration.</p>
+          <span class="service-arrow">Learn more →</span>
+        </div>
+
+        <!-- DEMO: Service Card 5 -->
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="service-title">Dental Implants</h3>
+          <p class="service-desc">Permanent, natural-looking tooth replacements that restore full function and confidence.</p>
+          <span class="service-arrow">Learn more →</span>
+        </div>
+
+        <!-- DEMO: Service Card 6 -->
+        <div class="service-card reveal reveal-delay-5">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3 class="service-title">Kids' Dentistry</h3>
+          <p class="service-desc">Gentle, fun-focused dental care designed to build healthy habits and smiles that last a lifetime.</p>
+          <span class="service-arrow">Learn more →</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS SECTION
+       Replace: patient names, quotes, and roles/notes
+       ============================================================ -->
+  <section id="testimonials">
+    <div class="container">
+
+      <div class="testi-header">
+        <span class="section-label" style="color:var(--teal-lt)">Patient Reviews</span>
+        <h2 class="section-title reveal">What Our Patients Say</h2>
+        <p class="section-sub reveal reveal-delay-1">Don't just take our word for it — hear from the families and patients who trust us with their smiles.</p>
+      </div>
+
+      <div class="testi-grid">
+
+        <!-- DEMO: Testimonial 1 — replace with real patient review -->
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-quote">"I've always had anxiety about the dentist, but Dr. Johnson and her team made me feel completely at ease. My teeth have never looked better — and I finally look forward to my checkups!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MR</div>
+            <div>
+              <!-- DEMO: Replace name and note -->
+              <div class="testi-name">Maria Rodriguez</div>
+              <div class="testi-role">Patient since 2019</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEMO: Testimonial 2 -->
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-quote">"Got Invisalign here and the results are incredible. The whole process was explained clearly and the staff checked in every step of the way. Highly recommend to anyone considering it."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">JT</div>
+            <div>
+              <div class="testi-name">James Thompson</div>
+              <div class="testi-role">Invisalign Patient</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEMO: Testimonial 3 -->
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testi-quote">"The whitening treatment was fast and the results blew me away. The office is modern and spotless. My whole family comes here now — even my kids love it. Best dental office in town."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AP</div>
+            <div>
+              <div class="testi-name">Ashley Parker</div>
+              <div class="testi-role">Family Patient</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+       Replace: address, phone, email, and form action
+       ============================================================ -->
+  <section id="contact">
+    <div class="container">
+
+      <div class="contact-inner">
+
+        <!-- Left: Contact info -->
+        <div class="contact-info">
+          <span class="section-label reveal">Get In Touch</span>
+          <h2 class="section-title reveal reveal-delay-1">Ready for a Healthier Smile?</h2>
+          <p class="section-sub reveal reveal-delay-2">Book your appointment today. New patients welcome. We'll confirm your visit within 24 hours.</p>
+
+          <div class="contact-cards">
+
+            <!-- DEMO: Replace with real address -->
+            <div class="contact-card reveal reveal-delay-2">
+              <div class="cc-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5C10.6 11.5 9.5 10.4 9.5 9S10.6 6.5 12 6.5 14.5 7.6 14.5 9 13.4 11.5 12 11.5z"/></svg>
+              </div>
+              <div>
+                <div class="cc-label">Address</div>
+                <!-- DEMO: Replace address -->
+                <div class="cc-value">123 Maple Street, Suite 200<br/>Springfield, IL 62701</div>
+              </div>
+            </div>
+
+            <!-- DEMO: Replace with real phone -->
+            <div class="contact-card reveal reveal-delay-3">
+              <div class="cc-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <div>
+                <div class="cc-label">Phone</div>
+                <!-- DEMO: Replace phone number -->
+                <div class="cc-value">(555) 234-5678</div>
+              </div>
+            </div>
+
+            <!-- DEMO: Replace with real email -->
+            <div class="contact-card reveal reveal-delay-4">
+              <div class="cc-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div>
+                <div class="cc-label">Email</div>
+                <!-- DEMO: Replace email address -->
+                <div class="cc-value">hello@brightsmile.com</div>
+              </div>
+            </div>
+
+            <!-- DEMO: Replace with real hours -->
+            <div class="contact-card reveal reveal-delay-5">
+              <div class="cc-icon">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              </div>
+              <div>
+                <div class="cc-label">Office Hours</div>
+                <div class="cc-value">Mon–Fri: 8am – 6pm<br/>Sat: 9am – 2pm</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Contact form -->
+        <div class="contact-form-wrap reveal reveal-delay-2">
+          <div class="form-title">Book an Appointment</div>
+
+          <!-- DEMO: This form is front-end only. Connect to backend or Formspree/Netlify Forms to receive submissions -->
+          <form id="contactForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Smith" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Interested In</label>
+              <select id="service" name="service">
+                <option value="">— Select a service —</option>
+                <!-- DEMO: Add or remove service options to match your offerings -->
+                <option>General Checkup &amp; Cleaning</option>
+                <option>Teeth Whitening</option>
+                <option>Braces / Invisalign</option>
+                <option>Dental Veneers</option>
+                <option>Dental Implants</option>
+                <option>Kids' Dentistry</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message (Optional)</label>
+              <textarea id="message" name="message" placeholder="Tell us anything that would help us prepare for your visit…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              Send Appointment Request
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+
+            <div class="form-success" id="formSuccess">
+              ✓ Your request has been sent! We'll be in touch within 24 hours.
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       Replace: address, phone, email, social links
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:0">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C9.5 2 7.3 3.2 6 5.1 4.7 3.2 2.5 2 0 2v2c1.9 0 3.6 1 4.6 2.5-.4 1-.6 2-.6 3.1C4 13 7.6 22 12 22s8-9 8-14.4c0-1.1-.2-2.1-.6-3.1C20.4 3 22.1 2 24 2v-2c-2.5 0-4.7 1.2-6 3.1C16.7 3.2 14.5 2 12 2z"/></svg>
+            </div>
+            <div>
+              <!-- DEMO: Replace clinic name -->
+              <div class="logo-text">Bright Smile Dental</div>
+              <div class="logo-sub">Family &amp; Cosmetic Dentistry</div>
+            </div>
+          </div>
+          <!-- DEMO: Replace tagline -->
+          <p class="footer-tagline">Compassionate dental care for the whole family. Your healthiest smile starts here.</p>
+
+          <!-- DEMO: Replace href="#" with real social media profile URLs -->
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Google">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1H12.18V13.83H18.69C18.36 17.64 15.19 19.27 12.19 19.27C8.36 19.27 5 16.25 5 12C5 7.9 8.2 4.73 12.2 4.73C15.29 4.73 17.1 6.7 17.1 6.7L19 4.72C19 4.72 16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12C2.03 17.05 6.16 22 12.25 22C17.6 22 21.5 18.33 21.5 12.91C21.5 11.76 21.35 11.1 21.35 11.1Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Patient Reviews</a></li>
+            <li><a href="#contact">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <!-- Services links -->
+        <div>
+          <div class="footer-col-title">Our Services</div>
+          <!-- DEMO: Replace with your actual service list -->
+          <ul class="footer-links">
+            <li><a href="#services">Teeth Whitening</a></li>
+            <li><a href="#services">Braces &amp; Invisalign</a></li>
+            <li><a href="#services">General Checkups</a></li>
+            <li><a href="#services">Dental Veneers</a></li>
+            <li><a href="#services">Dental Implants</a></li>
+            <li><a href="#services">Kids' Dentistry</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact info -->
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <!-- DEMO: Replace with real contact details -->
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/></svg>
+            <span>123 Maple Street, Suite 200<br/>Springfield, IL 62701</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            <span>(555) 234-5678</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>hello@brightsmile.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            <span>Mon–Fri: 8am–6pm<br/>Sat: 9am–2pm</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <!-- DEMO: Replace clinic name and year -->
+        <p class="footer-copy">© 2025 Bright Smile Dental. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    /* --------------------------------------------------------
+       Navbar: add .scrolled class when page scrolls
+    -------------------------------------------------------- */
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    /* --------------------------------------------------------
+       Mobile hamburger menu
+    -------------------------------------------------------- */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+
+    /* --------------------------------------------------------
+       Scroll reveal animation using IntersectionObserver
+    -------------------------------------------------------- */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* --------------------------------------------------------
+       Contact form — demo submit handler
+       Replace this with real form submission logic (Formspree, 
+       Netlify Forms, EmailJS, or your own backend endpoint)
+    -------------------------------------------------------- */
+    const contactForm  = document.getElementById('contactForm');
+    const formSuccess  = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Basic validation
+      const fname = contactForm.fname.value.trim();
+      const email = contactForm.email.value.trim();
+
+      if (!fname || !email) {
+        alert('Please fill in your name and email address.');
+        return;
+      }
+
+      // DEMO: Simulate a successful submission
+      // TODO: Replace with real fetch/POST to your form handler
+      const btn = contactForm.querySelector('.form-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        contactForm.reset();
+        btn.textContent = 'Send Appointment Request';
+        btn.disabled = false;
+        formSuccess.style.display = 'block';
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          formSuccess.style.display = 'none';
+        }, 5000);
+      }, 1200);
+    });
+
+    /* --------------------------------------------------------
+       Smooth scroll for all anchor links
+    -------------------------------------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80; // navbar height
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* --------------------------------------------------------
+       Active nav link highlight on scroll
+    -------------------------------------------------------- */
+    const sections  = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navAnchors.forEach(a => {
+            a.style.color = a.getAttribute('href') === `#${id}` ? 'var(--teal)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
